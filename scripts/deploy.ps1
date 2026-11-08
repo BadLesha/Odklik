@@ -1,0 +1,67 @@
+# Odklik – deploy to the cloud (Supabase Cloud + Vercel).
+#
+# One-time prerequisites (your own accounts):
+#   npx supabase login            (Supabase account; create a project in region EU, e.g. Frankfurt)
+#   npx vercel@65.12.1 login      (Vercel account)
+#
+# Usage:
+#   .\scripts\deploy.ps1 -ProjectRef abcdefghijklmnop
+#   .\scripts\deploy.ps1 -ProjectRef abcdefghijklmnop -SkipFrontend
+#
+# The database password of the Supabase project is read from $env:SUPABASE_DB_PASSWORD
+# (or asked interactively by the Supabase CLI). AI secrets are taken from
+# supabase/functions/.env.production if that file exists (see supabase/functions/.env.example).
+param(
+  [Parameter(Mandatory = $true)][ValidatePattern('^[a-z0-9]{20}$')][string]$ProjectRef,
+  [switch]$SkipFrontend
+)
+
+$ErrorActionPreference = 'Continue'
+$Root = Split-Path -Parent $PSScriptRoot
+Set-Location $Root
+$Vercel = 'npx --yes vercel@65.12.1'
+
+function Say($t) { Write-Host "  > $t" -ForegroundColor Cyan }
+function Fail($t) { Write-Host "  CHYBA: $t" -ForegroundColor Red; exit 1 }
+function Run([string]$cmdline) { cmd /c "$cmdline 2>&1" | Out-Host; return $LASTEXITCODE }
+
+Say "Kontrolujem lokalne testy a typy..."
+if ((Run 'npm run typecheck') -ne 0) { Fail 'TypeScript chyby - nasadenie zastavene.' }
+if ((Run 'npm test') -ne 0) { Fail 'Unit testy zlyhali - nasadenie zastavene.' }
+
+Say "Prepajam Supabase projekt $ProjectRef..."
+if ((Run "npx --yes supabase link --project-ref $ProjectRef") -ne 0) { Fail 'supabase link zlyhal (ste prihlaseny? npx supabase login).' }
+
+Say 'Aplikujem migracie databazy...'
+if ((Run 'npx --yes supabase db push') -ne 0) { Fail 'Migracie zlyhali.' }
+
+Say 'Nasadzujem Edge Function ai-setup...'
+if ((Run "npx --yes supabase functions deploy ai-setup --project-ref $ProjectRef") -ne 0) { Fail 'Nasadenie funkcie zlyhalo.' }
+
+$secrets = Join-Path $Root 'supabase\functions\.env.production'
+if (Test-Path $secrets) {
+  Say 'Nastavujem AI tajomstva (kluc ostava len na serveri)...'
+  if ((Run "npx --yes supabase secrets set --env-file `"$secrets`" --project-ref $ProjectRef") -ne 0) { Fail 'Nastavenie tajomstiev zlyhalo.' }
+} else {
+  Write-Host '  (supabase/functions/.env.production neexistuje - AI ostane vypnuta, funguju sablony)' -ForegroundColor DarkGray
+}
+
+if ($SkipFrontend) { Say 'Frontend preskoceny.'; exit 0 }
+
+Say 'Nacitavam verejny (anon) kluc projektu...'
+$json = cmd /c "npx --yes supabase projects api-keys --project-ref $ProjectRef -o json 2>nul" | Out-String
+try { $keys = $json | ConvertFrom-Json } catch { Fail 'Nepodarilo sa nacitat API kluce.' }
+$anon = ($keys | Where-Object { $_.name -eq 'anon' } | Select-Object -First 1).api_key
+if (-not $anon) { Fail 'Anon kluc sa nenasiel.' }
+$url = "https://$ProjectRef.supabase.co"
+
+Say 'Nasadzujem frontend na Vercel (produkcia)...'
+$cmd = "$Vercel deploy --prod --yes -b VITE_SUPABASE_URL=$url -b VITE_SUPABASE_ANON_KEY=$anon"
+if ((Run $cmd) -ne 0) { Fail 'Vercel deploy zlyhal (ste prihlaseny? npx vercel login).' }
+
+Write-Host ''
+Write-Host '  Hotovo. Este jednorazovo v Supabase Dashboard:' -ForegroundColor Green
+Write-Host '   1. Authentication > URL Configuration: Site URL = adresa z Vercelu, Redirect URLs = https://<domena>/**'
+Write-Host '   2. Authentication > Providers > Email: zapnut "Confirm email"; Authentication > SMTP: vlastny SMTP'
+Write-Host '   3. Database > Extensions: skontrolovat, ze pg_cron je zapnuty (job odklik-generate-tasks)'
+Write-Host ''

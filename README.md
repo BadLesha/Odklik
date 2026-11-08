@@ -9,6 +9,14 @@
 - **AI:** Edge Function `ai-setup`, провайдер настраивается (Anthropic Claude или любой OpenAI-совместимый API)
 
 Подробно об устройстве: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Как запускать одним кликом и как передавать продукт клиентам: [docs/DELIVERY.md](docs/DELIVERY.md).
+
+## Быстрый старт
+
+Двойной клик по **`Odklik.cmd`**: поднимаются база, AI-функция и приложение, затем открывается браузер
+(http://localhost:4173). Остановка — **`Odklik-zastavit.cmd`**. Нужны Node.js 20+ и Docker Desktop.
+
+Для клиентов: облачное развёртывание `scripts\deploy.ps1` (см. [docs/DELIVERY.md](docs/DELIVERY.md)).
 
 ---
 
