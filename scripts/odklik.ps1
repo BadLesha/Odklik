@@ -55,9 +55,15 @@ function Start-DockerDesktop {
 }
 
 function Get-LanIp {
-  $ip = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
-    Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)' -and $_.PrefixOrigin -ne 'WellKnown' } |
-    Sort-Object InterfaceMetric | Select-Object -First 1
+  # the adapter that carries the default route (internet) is the one phones on the same router can reach;
+  # this skips VPN (Radmin, ZeroTier…) and virtual adapters (WSL, Hyper-V Default Switch)
+  $route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue |
+    Sort-Object { $_.RouteMetric + $_.InterfaceMetric } | Select-Object -First 1
+  $ip = $null
+  if ($route) {
+    $ip = Get-NetIPAddress -AddressFamily IPv4 -InterfaceIndex $route.InterfaceIndex -ErrorAction SilentlyContinue |
+      Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' } | Select-Object -First 1
+  }
   if (-not $ip) { Fail 'Nenasiel som IP adresu v lokalnej sieti.' }
   return $ip.IPAddress
 }
