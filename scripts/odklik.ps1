@@ -98,7 +98,7 @@ switch ($Action) {
     $desktop = [Environment]::GetFolderPath('Desktop')
     $shell = New-Object -ComObject WScript.Shell
     $icon = Join-Path $Root 'public\icons\odklik.ico'
-    foreach ($s in @(@{ Name = 'Odklik'; Target = 'Odklik.cmd' }, @{ Name = 'Odklik - zastavit'; Target = 'Odklik-zastavit.cmd' })) {
+    foreach ($s in @(@{ Name = 'Odklik'; Target = 'Odklik.cmd' }, @{ Name = 'Odklik pre telefony'; Target = 'Odklik-telefony.cmd' }, @{ Name = 'Odklik - zastavit'; Target = 'Odklik-zastavit.cmd' })) {
       $lnk = $shell.CreateShortcut((Join-Path $desktop "$($s.Name).lnk"))
       $lnk.TargetPath = Join-Path $Root $s.Target
       $lnk.WorkingDirectory = $Root
