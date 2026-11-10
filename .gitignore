@@ -13,3 +13,5 @@ tests/*.local.json
 .odklik
 supabase/functions/.env.*
 !supabase/functions/.env.example
+
+.vercel
