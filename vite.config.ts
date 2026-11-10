@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'Odklik',
         description: 'Úlohy, zmeny a odovzdávky pre malé prevádzky',
         lang: 'sk',
-        theme_color: '#0f766e',
-        background_color: '#f8fafc',
+        theme_color: '#c93b1a',
+        background_color: '#f6f4f1',
         display: 'standalone',
         start_url: '/',
         icons: [

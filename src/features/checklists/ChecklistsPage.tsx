@@ -189,7 +189,7 @@ function TemplateFormModal({
                 <button
                   key={d}
                   type="button"
-                  className={cx('h-9 w-11 rounded-lg text-sm font-medium ring-1', on ? 'bg-brand-700 text-white ring-brand-700' : 'bg-white text-slate-600 ring-slate-300')}
+                  className={cx('h-9 w-11 rounded-lg text-sm font-medium ring-1', on ? 'bg-brand-700 text-white ring-brand-700' : 'bg-white text-stone-600 ring-stone-300')}
                   onClick={() => setF({ ...f, weekdays: on ? f.weekdays.filter((x) => x !== n) : [...f.weekdays, n] })}
                 >
                   {d}
@@ -292,7 +292,7 @@ function ManageTemplates() {
     <li key={x.id} className={cx('flex items-center gap-3 px-4 py-2.5', !x.active && 'opacity-50')}>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium">{x.title}</div>
-        <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-slate-500">
+        <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-stone-500">
           <span>{weekdaysLabel(x.weekdays)}</span>
           {x.due_time && <span>· {x.due_time.slice(0, 5)}</span>}
           <span>· {assignment(x)}</span>
@@ -321,10 +321,10 @@ function ManageTemplates() {
           const items = templates.filter((x) => x.checklist_id === c.id);
           return (
             <Card key={c.id} className={cx(!c.active && 'opacity-60')}>
-              <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
+              <div className="flex items-center gap-2 border-b border-stone-100 px-4 py-3">
                 <div className="flex-1">
                   <div className="font-semibold">{c.name}</div>
-                  <div className="text-xs text-slate-500">{t().dayPart[c.day_part]}{!c.active && ` · ${t().checklists.inactive}`}</div>
+                  <div className="text-xs text-stone-500">{t().dayPart[c.day_part]}{!c.active && ` · ${t().checklists.inactive}`}</div>
                 </div>
                 <Button size="sm" variant="ghost" icon={<Pencil className="size-4" />} aria-label={t().common.edit} onClick={() => setClModal({ checklist: c })} />
                 <Button size="sm" variant="ghost" icon={<Power className="size-4" />} aria-label={t().checklists.deactivate} onClick={() => toggleChecklist.mutate(c)} />
@@ -332,14 +332,14 @@ function ManageTemplates() {
                   {t().checklists.addItem}
                 </Button>
               </div>
-              {items.length ? <ul className="divide-y divide-slate-100">{items.map(row)}</ul> : <div className="px-4 py-3 text-sm text-slate-400">{t().checklists.noItems}</div>}
+              {items.length ? <ul className="divide-y divide-stone-100">{items.map(row)}</ul> : <div className="px-4 py-3 text-sm text-stone-400">{t().checklists.noItems}</div>}
             </Card>
           );
         })}
         {templates.some((x) => !x.checklist_id) && (
           <Card>
-            <div className="border-b border-slate-100 px-4 py-3 font-semibold">{t().checklists.recurring}</div>
-            <ul className="divide-y divide-slate-100">{templates.filter((x) => !x.checklist_id).map(row)}</ul>
+            <div className="border-b border-stone-100 px-4 py-3 font-semibold">{t().checklists.recurring}</div>
+            <ul className="divide-y divide-stone-100">{templates.filter((x) => !x.checklist_id).map(row)}</ul>
           </Card>
         )}
       </div>
@@ -368,9 +368,9 @@ function TodayChecklists() {
         return (
           <section key={g.key}>
             <SectionTitle>
-              {g.title} <span className="font-normal normal-case text-slate-400">{done}/{g.tasks.length}</span>
+              {g.title} <span className="font-normal normal-case text-stone-400">{done}/{g.tasks.length}</span>
             </SectionTitle>
-            <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
+            <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-stone-200">
               <div className="h-full bg-emerald-500" style={{ width: `${(done / g.tasks.length) * 100}%` }} />
             </div>
             <div className="space-y-2">
@@ -395,11 +395,11 @@ export function ChecklistsPage() {
         title={t().checklists.title}
         actions={
           isManager && (
-            <div className="inline-flex rounded-lg bg-slate-100 p-1 text-sm">
+            <div className="inline-flex rounded-lg bg-stone-100 p-1 text-sm">
               {(['today', 'manage'] as const).map((k) => (
                 <button
                   key={k}
-                  className={cx('rounded-md px-3 py-1.5 font-medium', tab === k ? 'bg-white shadow-sm' : 'text-slate-600')}
+                  className={cx('rounded-md px-3 py-1.5 font-medium', tab === k ? 'bg-white shadow-sm' : 'text-stone-600')}
                   onClick={() => setTab(k)}
                 >
                   {k === 'today' ? t().checklists.today : t().checklists.manage}

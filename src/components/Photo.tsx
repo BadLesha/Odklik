@@ -8,8 +8,8 @@ import { Button, Spinner, useToast } from './ui';
 /** Shows a photo from the private bucket via a short-lived signed URL. */
 export function StoredPhoto({ path, className }: { path: string; className?: string }) {
   const q = useQuery({ queryKey: ['photo', path], queryFn: () => signedPhotoUrl(path), staleTime: 50 * 60_000 });
-  if (q.isLoading) return <div className="flex h-32 items-center justify-center rounded-lg bg-slate-100"><Spinner /></div>;
-  if (!q.data) return <div className="flex h-32 items-center justify-center rounded-lg bg-slate-100 text-slate-400"><ImageOff /></div>;
+  if (q.isLoading) return <div className="flex h-32 items-center justify-center rounded-lg bg-stone-100"><Spinner /></div>;
+  if (!q.data) return <div className="flex h-32 items-center justify-center rounded-lg bg-stone-100 text-stone-400"><ImageOff /></div>;
   return (
     <a href={q.data} target="_blank" rel="noreferrer">
       <img src={q.data} alt="" className={className ?? 'max-h-64 rounded-lg object-cover'} />

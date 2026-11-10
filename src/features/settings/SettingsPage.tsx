@@ -87,7 +87,7 @@ function LocationCard() {
           <Input disabled={!isOwner} type="time" value={f.closing} onChange={(e) => setF({ ...f, closing: e.target.value })} />
         </Field>
       </div>
-      <div className="text-xs text-slate-500">{t().onboarding.timezone}: {location.timezone}</div>
+      <div className="text-xs text-stone-500">{t().onboarding.timezone}: {location.timezone}</div>
       {isOwner && <Button loading={save.isPending} onClick={() => save.mutate()}>{t().common.save}</Button>}
     </Card>
   );
@@ -103,15 +103,15 @@ function AuditLog() {
   });
   return (
     <Card className="max-h-96 overflow-y-auto">
-      <ul className="divide-y divide-slate-100 text-sm">
+      <ul className="divide-y divide-stone-100 text-sm">
         {(q.data ?? []).map((a) => (
           <li key={a.id} className="flex flex-wrap gap-2 px-4 py-2">
-            <span className="text-xs text-slate-400">{fmtDateTime(a.created_at)}</span>
+            <span className="text-xs text-stone-400">{fmtDateTime(a.created_at)}</span>
             <span className="font-medium">{nameOf(a.actor_id)}</span>
-            <code className="text-xs text-slate-600">{a.action}</code>
+            <code className="text-xs text-stone-600">{a.action}</code>
           </li>
         ))}
-        {q.data?.length === 0 && <li className="px-4 py-3 text-slate-400">{t().common.none}</li>}
+        {q.data?.length === 0 && <li className="px-4 py-3 text-stone-400">{t().common.none}</li>}
       </ul>
     </Card>
   );
@@ -172,14 +172,14 @@ export function SettingsPage() {
       )}
 
       <SectionTitle>{t().settings.installApp}</SectionTitle>
-      <Card className="p-4 text-sm text-slate-600">{t().settings.installHint}</Card>
+      <Card className="p-4 text-sm text-stone-600">{t().settings.installHint}</Card>
 
       <SectionTitle>{t().settings.account}</SectionTitle>
       <Card className="space-y-4 p-4">
         <Button variant="secondary" icon={<LogOut className="size-4" />} onClick={() => supabase.auth.signOut()}>
           {t().auth.logout}
         </Button>
-        <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap gap-2 border-t border-stone-100 pt-4">
           <Button
             variant="secondary"
             onClick={async () => {
@@ -194,8 +194,8 @@ export function SettingsPage() {
             </Button>
           )}
         </div>
-        <div className="border-t border-slate-100 pt-4">
-          <p className="mb-2 text-sm text-slate-500">{t().settings.deleteAccountHint}</p>
+        <div className="border-t border-stone-100 pt-4">
+          <p className="mb-2 text-sm text-stone-500">{t().settings.deleteAccountHint}</p>
           <Button
             variant="danger"
             loading={deleteAccount.isPending}

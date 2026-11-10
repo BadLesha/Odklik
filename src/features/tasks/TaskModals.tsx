@@ -234,7 +234,7 @@ export function TaskDetailModal({ taskId, onClose, onEdit }: { taskId: string | 
             <Badge tone="brand">{assignment(task)}</Badge>
             {task.due_at && <Badge tone="amber">{t().tasks.dueAt}: {fmtDateTime(task.due_at)}</Badge>}
           </div>
-          {task.description && <p className="whitespace-pre-wrap text-sm text-slate-700">{task.description}</p>}
+          {task.description && <p className="whitespace-pre-wrap text-sm text-stone-700">{task.description}</p>}
           {task.rejection_note && task.status !== 'done' && <Alert tone="amber">{t().tasks.rejectedNote}: {task.rejection_note}</Alert>}
           {task.completion_note && (
             <div className="text-sm">
@@ -274,26 +274,26 @@ export function TaskDetailModal({ taskId, onClose, onEdit }: { taskId: string | 
           </div>
 
           <div>
-            <h3 className="mb-2 text-sm font-semibold text-slate-700">{t().common.history}</h3>
-            <ol className="space-y-1.5 border-l-2 border-slate-100 pl-3 text-sm">
+            <h3 className="mb-2 text-sm font-semibold text-stone-700">{t().common.history}</h3>
+            <ol className="space-y-1.5 border-l-2 border-stone-100 pl-3 text-sm">
               {q.data!.events.map((e) => (
-                <li key={e.id} className="text-slate-600">
-                  <span className="text-xs text-slate-400">{fmtDateTime(e.created_at)}</span> ·{' '}
-                  <span className="font-medium text-slate-800">{nameOf(e.actor_id)}</span>{' '}
+                <li key={e.id} className="text-stone-600">
+                  <span className="text-xs text-stone-400">{fmtDateTime(e.created_at)}</span> ·{' '}
+                  <span className="font-medium text-stone-800">{nameOf(e.actor_id)}</span>{' '}
                   {(t().tasks.events as Record<string, string>)[e.type] ?? e.type}
-                  {e.note && <span className="text-slate-500"> – {e.note}</span>}
+                  {e.note && <span className="text-stone-500"> – {e.note}</span>}
                 </li>
               ))}
-              {q.data!.events.length === 0 && <li className="text-slate-400">{t().common.none}</li>}
+              {q.data!.events.length === 0 && <li className="text-stone-400">{t().common.none}</li>}
             </ol>
           </div>
 
           <div>
-            <h3 className="mb-2 text-sm font-semibold text-slate-700">{t().tasks.comments}</h3>
+            <h3 className="mb-2 text-sm font-semibold text-stone-700">{t().tasks.comments}</h3>
             <ul className="mb-3 space-y-2">
               {q.data!.comments.map((c) => (
-                <li key={c.id} className="rounded-lg bg-slate-50 px-3 py-2 text-sm">
-                  <div className="text-xs text-slate-500">
+                <li key={c.id} className="rounded-lg bg-stone-50 px-3 py-2 text-sm">
+                  <div className="text-xs text-stone-500">
                     {nameOf(c.author_id)} · {fmtDateTime(c.created_at)}
                   </div>
                   <div className="whitespace-pre-wrap">{c.body}</div>

@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FunctionsHttpError } from '@supabase/supabase-js';
-import { AlertTriangle, LayoutTemplate, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { AlertTriangle, Layers, LayoutTemplate, ListChecks, Plus, Sparkles, Trash2, Users } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { normalizePayload, setupPayloadSchema, type SetupItem, type SetupPayload } from '@shared/setupSchema';
 import { useCurrentLocation } from '@/app/location';
-import { Alert, Badge, Button, Card, Checkbox, cx, Field, Input, Loading, PageHeader, SectionTitle, Select, Textarea, useConfirm, useToast } from '@/components/ui';
+import { Alert, Badge, Button, Card, Checkbox, cx, Input, Loading, PageHeader, SectionTitle, Select, Textarea, useConfirm, useToast } from '@/components/ui';
 import { fmt, t } from '@/i18n';
 import { errorMessage, unwrap } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
@@ -44,7 +44,7 @@ function ItemEditor({
   extra?: ReactNode;
 }) {
   return (
-    <div className="grid gap-2 border-b border-slate-100 py-2 last:border-0 sm:grid-cols-12 sm:items-center">
+    <div className="grid gap-2 border-b border-stone-100 py-2 last:border-0 sm:grid-cols-12 sm:items-center">
       <Input className="sm:col-span-5" maxLength={200} value={item.title} onChange={(e) => onChange({ ...item, title: e.target.value })} aria-label={t().tasks.taskTitle} />
       <Select className="sm:col-span-2" value={item.position ?? ''} onChange={(e) => onChange({ ...item, position: e.target.value || null })} aria-label={t().staff.position}>
         <option value="">{t().common.everyone}</option>
@@ -54,21 +54,21 @@ function ItemEditor({
       <div className="flex flex-wrap items-center gap-2 sm:col-span-3">
         <button
           type="button"
-          className={cx('rounded px-1.5 py-0.5 text-xs font-medium', item.priority === 'high' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-500')}
+          className={cx('rounded px-1.5 py-0.5 text-xs font-medium', item.priority === 'high' ? 'bg-red-100 text-red-700' : 'bg-stone-100 text-stone-500')}
           onClick={() => onChange({ ...item, priority: item.priority === 'high' ? 'normal' : 'high' })}
         >
           !
         </button>
         <button
           type="button"
-          className={cx('rounded px-1.5 py-0.5 text-xs font-medium', item.requires_photo ? 'bg-sky-100 text-sky-700' : 'bg-slate-100 text-slate-500')}
+          className={cx('rounded px-1.5 py-0.5 text-xs font-medium', item.requires_photo ? 'bg-sky-100 text-sky-700' : 'bg-stone-100 text-stone-500')}
           onClick={() => onChange({ ...item, requires_photo: !item.requires_photo })}
         >
           📷
         </button>
         <button
           type="button"
-          className={cx('rounded px-1.5 py-0.5 text-xs font-medium', item.requires_approval ? 'bg-violet-100 text-violet-700' : 'bg-slate-100 text-slate-500')}
+          className={cx('rounded px-1.5 py-0.5 text-xs font-medium', item.requires_approval ? 'bg-violet-100 text-violet-700' : 'bg-stone-100 text-stone-500')}
           onClick={() => onChange({ ...item, requires_approval: !item.requires_approval })}
           title={t().tasks.requiresApproval}
         >
@@ -112,7 +112,7 @@ function ProposalEditor({ proposal, onApplied, onDiscard }: { proposal: Proposal
     <div>
       <Card className="mb-4 flex flex-wrap items-center gap-3 p-4">
         <Badge tone={proposal.source === 'ai' ? 'violet' : 'brand'}>{t().setup.source[proposal.source]}</Badge>
-        <div className="flex-1 text-sm text-slate-600">{t().setup.reviewHint}</div>
+        <div className="flex-1 text-sm text-stone-600">{t().setup.reviewHint}</div>
       </Card>
 
       <SectionTitle actions={<Button size="sm" variant="ghost" icon={<Plus className="size-4" />} onClick={() => setP({ ...p, positions: [...p.positions, { name: '', description: '' }] })}>{t().common.add}</Button>}>
@@ -185,7 +185,7 @@ function ProposalEditor({ proposal, onApplied, onDiscard }: { proposal: Proposal
         {t().setup.recurring}
       </SectionTitle>
       <Card className="p-3">
-        {p.recurring_tasks.length === 0 && <div className="text-sm text-slate-400">{t().common.none}</div>}
+        {p.recurring_tasks.length === 0 && <div className="text-sm text-stone-400">{t().common.none}</div>}
         {p.recurring_tasks.map((r, i) => (
           <ItemEditor
             key={i}
@@ -223,7 +223,7 @@ function ProposalEditor({ proposal, onApplied, onDiscard }: { proposal: Proposal
               <Input className="font-semibold" maxLength={150} value={tr.title} onChange={(e) => setP({ ...p, trainings: p.trainings.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)) })} />
               <Button size="sm" variant="ghost" icon={<Trash2 className="size-4" />} aria-label={t().common.delete} onClick={() => setP({ ...p, trainings: p.trainings.filter((_, j) => j !== i) })} />
             </div>
-            <ol className="ml-5 mt-2 list-decimal space-y-1 text-sm text-slate-600">
+            <ol className="ml-5 mt-2 list-decimal space-y-1 text-sm text-stone-600">
               {tr.steps.map((s, k) => (
                 <li key={k}>
                   <b>{s.title}</b> – {s.body}
@@ -243,13 +243,13 @@ function ProposalEditor({ proposal, onApplied, onDiscard }: { proposal: Proposal
               {t().setup.hygieneWarning}
             </div>
           </Alert>
-          <Card className="mt-2 divide-y divide-slate-100">
+          <Card className="mt-2 divide-y divide-stone-100">
             {p.log_forms.map((lf, i) => (
               <div key={i} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                 <Checkbox label={t().setup.include} checked={includeLogs[i]} onChange={(v) => setIncludeLogs(includeLogs.map((x, j) => (j === i ? v : x)))} />
                 <div className="flex-1">
                   <div className="font-medium">{lf.name}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-stone-500">
                     {lf.fields.map((f) => `${f.label}${f.unit ? ` (${f.unit})` : ''}${f.min !== null || f.max !== null ? ` ${f.min ?? '…'}–${f.max ?? '…'}` : ''}`).join(' · ')}
                   </div>
                 </div>
@@ -259,7 +259,7 @@ function ProposalEditor({ proposal, onApplied, onDiscard }: { proposal: Proposal
         </>
       )}
 
-      <div className="sticky bottom-16 z-10 mt-6 flex flex-wrap items-center gap-3 rounded-xl bg-white/95 p-3 shadow-lg ring-1 ring-slate-200 backdrop-blur lg:bottom-4">
+      <div className="sticky bottom-16 z-10 mt-6 flex flex-wrap items-center gap-3 rounded-xl bg-white/95 p-3 shadow-lg ring-1 ring-stone-200 backdrop-blur lg:bottom-4">
         {error && <span className="text-sm text-red-600">{error}</span>}
         <Button variant="ghost" onClick={onDiscard}>{t().setup.discard}</Button>
         <Button size="lg" className="ml-auto" loading={apply.isPending} onClick={() => { setError(null); apply.mutate(); }}>
@@ -342,7 +342,9 @@ export function SetupPage() {
 
   return (
     <div>
-      <PageHeader title={t().setup.title} subtitle={t().setup.intro} />
+      <div className={proposal || result ? '' : 'mx-auto max-w-xl'}>
+        <PageHeader title={t().setup.pageTitle} subtitle={t().setup.intro} />
+      </div>
       {result ? (
         <Card className="space-y-4 p-6 text-center">
           <Sparkles className="mx-auto size-10 text-brand-600" />
@@ -365,21 +367,53 @@ export function SetupPage() {
           onDiscard={discard}
         />
       ) : (
-        <Card className="space-y-4 p-5">
-          <Field label={t().setup.title}>
-            <Textarea rows={5} maxLength={4000} placeholder={t().setup.placeholder} value={description} onChange={(e) => setDescription(e.target.value)} />
-          </Field>
+        <Card className="mx-auto max-w-xl space-y-4 p-5">
+          <div>
+            <div className="mb-1.5 text-sm font-bold text-stone-700">{t().setup.businessDescription}</div>
+            <Textarea
+              rows={4}
+              maxLength={4000}
+              className="bg-stone-50 ring-stone-200"
+              placeholder={t().setup.placeholder}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </div>
+          <ul className="divide-y divide-stone-100 rounded-xl ring-1 ring-stone-200">
+            {(
+              [
+                [Users, t().setup.modRoles, t().setup.modRolesSub],
+                [ListChecks, t().setup.modChecklists, t().setup.modChecklistsSub],
+                [Layers, t().setup.modModules, t().setup.modModulesSub],
+              ] as const
+            ).map(([Icon, title, sub]) => (
+              <li key={title} className="flex items-center gap-3 px-3 py-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold">{title}</span>
+                  <span className="block truncate text-xs text-stone-500">{sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
           {generate.isPending && <Alert tone="blue">{t().setup.generating}</Alert>}
           {aiUnavailable && <Alert>{t().setup.aiUnavailable}</Alert>}
           {generate.error && !aiUnavailable && <Alert tone="red">{errorMessage(generate.error)}</Alert>}
-          <div className="flex flex-wrap gap-2">
-            <Button size="lg" icon={<Sparkles className="size-5" />} loading={generate.isPending} disabled={description.trim().length < 10} onClick={() => generate.mutate()}>
-              {t().setup.generate}
-            </Button>
-            <Button size="lg" variant="secondary" icon={<LayoutTemplate className="size-5" />} loading={fromTemplate.isPending} onClick={() => fromTemplate.mutate()}>
-              {t().setup.useTemplate}
-            </Button>
-          </div>
+          <Button
+            size="lg"
+            className="h-auto min-h-12 w-full py-2.5 text-center leading-snug"
+            icon={<Sparkles className="size-5" />}
+            loading={generate.isPending}
+            disabled={description.trim().length < 10}
+            onClick={() => generate.mutate()}
+          >
+            {fmt(t().setup.activate, { name: location?.name ?? '' })}
+          </Button>
+          <Button size="lg" variant="ghost" className="w-full" icon={<LayoutTemplate className="size-5" />} loading={fromTemplate.isPending} onClick={() => fromTemplate.mutate()}>
+            {t().setup.useTemplate}
+          </Button>
         </Card>
       )}
       {confirmDialog}

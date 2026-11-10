@@ -16,7 +16,7 @@ type IssueStatus = Enums<'issue_status'>;
 const CATEGORIES = ['equipment', 'supplies', 'hygiene', 'safety', 'other'] as const;
 const statusTone: Record<IssueStatus, Tone> = { open: 'amber', in_progress: 'blue', resolved: 'green' };
 
-function NewIssueModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function NewIssueModal({ open, onClose, initialTitle = '', initialDescription = '' }: { open: boolean; onClose: () => void; initialTitle?: string; initialDescription?: string }) {
   const { locationId } = useCurrentLocation();
   const qc = useQueryClient();
   const toast = useToast();
@@ -25,7 +25,7 @@ function NewIssueModal({ open, onClose }: { open: boolean; onClose: () => void }
   const [requestId, setRequestId] = useState(newRequestId);
   useEffect(() => {
     if (open) {
-      setF(blank);
+      setF({ ...blank, title: initialTitle, description: initialDescription });
       setRequestId(newRequestId());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,7 +135,7 @@ function IssueDetailModal({ issue, onClose }: { issue: Issue | null; onClose: ()
             <Badge>{t().issues.categories[issue.category as (typeof CATEGORIES)[number]] ?? issue.category}</Badge>
             {issue.priority === 'high' && <Badge tone="red">{t().priority.high}</Badge>}
           </div>
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-stone-500">
             {t().issues.reportedBy}: {nameOf(issue.reported_by)} · {fmtDateTime(issue.created_at)}
           </div>
           {issue.description && <p className="whitespace-pre-wrap text-sm">{issue.description}</p>}
@@ -164,14 +164,14 @@ function IssueDetailModal({ issue, onClose }: { issue: Issue | null; onClose: ()
           )}
 
           <div>
-            <h3 className="mb-2 text-sm font-semibold text-slate-700">{t().common.history}</h3>
-            <ol className="space-y-1.5 border-l-2 border-slate-100 pl-3 text-sm">
+            <h3 className="mb-2 text-sm font-semibold text-stone-700">{t().common.history}</h3>
+            <ol className="space-y-1.5 border-l-2 border-stone-100 pl-3 text-sm">
               {(events.data ?? []).map((e) => (
-                <li key={e.id} className="text-slate-600">
-                  <span className="text-xs text-slate-400">{fmtDateTime(e.created_at)}</span> ·{' '}
-                  <b className="text-slate-800">{nameOf(e.actor_id)}</b> {(t().issues.events as Record<string, string>)[e.type] ?? e.type}
+                <li key={e.id} className="text-stone-600">
+                  <span className="text-xs text-stone-400">{fmtDateTime(e.created_at)}</span> ·{' '}
+                  <b className="text-stone-800">{nameOf(e.actor_id)}</b> {(t().issues.events as Record<string, string>)[e.type] ?? e.type}
                   {e.to_status && e.type !== 'created' && <> → {t().issues.status[e.to_status]}</>}
-                  {e.note && <span className="text-slate-500"> – {e.note}</span>}
+                  {e.note && <span className="text-stone-500"> – {e.note}</span>}
                 </li>
               ))}
             </ol>
@@ -204,11 +204,11 @@ export function IssuesPage() {
         title={t().issues.title}
         actions={<Button size="lg" icon={<Plus className="size-5" />} onClick={() => setNewOpen(true)}>{t().issues.new}</Button>}
       />
-      <div className="mb-4 inline-flex rounded-lg bg-slate-100 p-1 text-sm">
+      <div className="mb-4 inline-flex rounded-lg bg-stone-100 p-1 text-sm">
         {(['active', 'open', 'in_progress', 'resolved'] as const).map((k) => (
           <button
             key={k}
-            className={cx('rounded-md px-3 py-1.5 font-medium', filter === k ? 'bg-white shadow-sm' : 'text-slate-600')}
+            className={cx('rounded-md px-3 py-1.5 font-medium', filter === k ? 'bg-white shadow-sm' : 'text-stone-600')}
             onClick={() => setFilter(k)}
           >
             {k === 'active' ? t().common.all : t().issues.status[k]}
@@ -225,10 +225,10 @@ export function IssuesPage() {
         <div className="space-y-2">
           {list.map((i) => (
             <button key={i.id} className="block w-full text-left" onClick={() => setParams({ issue: i.id })}>
-              <Card className="flex items-center gap-3 p-3 hover:ring-slate-300">
+              <Card className="flex items-center gap-3 p-3 hover:ring-stone-300">
                 <div className="min-w-0 flex-1">
                   <div className="font-medium">{i.title}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-stone-500">
                     {nameOf(i.reported_by)} · {fmtDateTime(i.created_at)}
                     {i.assigned_to && ` · ${t().issues.assignedTo}: ${nameOf(i.assigned_to)}`}
                   </div>

@@ -67,7 +67,7 @@ function PlanShiftModal({ open, onClose }: { open: boolean; onClose: () => void 
           </Select>
         </Field>
         <div>
-          <div className="mb-1 text-sm font-medium text-slate-700">{t().shifts.members}</div>
+          <div className="mb-1 text-sm font-medium text-stone-700">{t().shifts.members}</div>
           <div className="grid grid-cols-2 gap-1">
             {active.map((x) => (
               <Checkbox
@@ -178,7 +178,7 @@ function Offers() {
                 <div className="font-medium">
                   {o.shifts?.name || t().shifts.title} · {fmtDateTime(o.shifts?.starts_at)} – {fmtDateTime(o.shifts?.ends_at)}
                 </div>
-                {o.note && <div className="text-sm text-slate-500">{o.note}</div>}
+                {o.note && <div className="text-sm text-stone-500">{o.note}</div>}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {mine ? (
                     <>
@@ -190,10 +190,10 @@ function Offers() {
                   )}
                 </div>
                 {isManager && (
-                  <div className="mt-3 border-t border-slate-100 pt-3">
-                    <div className="mb-1 text-xs font-semibold uppercase text-slate-500">{t().shifts.responses}</div>
+                  <div className="mt-3 border-t border-stone-100 pt-3">
+                    <div className="mb-1 text-xs font-semibold uppercase text-stone-500">{t().shifts.responses}</div>
                     {o.shift_offer_responses.length === 0 ? (
-                      <div className="text-sm text-slate-400">{t().common.none}</div>
+                      <div className="text-sm text-stone-400">{t().common.none}</div>
                     ) : (
                       <ul className="space-y-1">
                         {o.shift_offer_responses.map((r) => (
@@ -261,11 +261,11 @@ export function ShiftsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{s.name || t().shifts.title}</span>
           <Badge tone={statusTone[s.status]}>{t().shifts[s.status]}</Badge>
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-stone-500">
             {fmtDateTime(s.started_at ?? s.starts_at)} – {fmtDateTime(s.ended_at ?? s.ends_at)}
           </span>
         </div>
-        <div className="mt-1 text-sm text-slate-600">
+        <div className="mt-1 text-sm text-stone-600">
           {t().shifts.responsible}: {nameOf(s.responsible_id)}
         </div>
         <div className="mt-1 flex flex-wrap gap-1">

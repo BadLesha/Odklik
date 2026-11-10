@@ -221,7 +221,7 @@ function Entries({ form }: { form: Form }) {
       ) : (
         <Card className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-stone-50 text-xs uppercase text-stone-500">
               <tr>
                 <th className="px-3 py-2">{t().common.date}</th>
                 <th className="px-3 py-2">{t().common.employee}</th>
@@ -229,7 +229,7 @@ function Entries({ form }: { form: Form }) {
                 <th className="px-3 py-2">{t().logs.comment}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-stone-100">
               {rows.map((r) => {
                 const v = r.values as Record<string, unknown>;
                 return (
@@ -299,7 +299,7 @@ export function LogsPage() {
                 key={f.id}
                 className={cx(
                   'rounded-full px-3 py-1.5 text-sm font-medium ring-1',
-                  selected?.id === f.id ? 'bg-brand-700 text-white ring-brand-700' : 'bg-white text-slate-700 ring-slate-300',
+                  selected?.id === f.id ? 'bg-brand-700 text-white ring-brand-700' : 'bg-white text-stone-700 ring-stone-300',
                   !f.active && 'opacity-50',
                 )}
                 onClick={() => setParams({ form: f.id })}
@@ -316,7 +316,7 @@ export function LogsPage() {
                 ) : (
                   <Badge tone="amber">{t().logs.notVerified}</Badge>
                 )}
-                {selected.description && <span className="text-sm text-slate-500">{selected.description}</span>}
+                {selected.description && <span className="text-sm text-stone-500">{selected.description}</span>}
                 {isManager && (
                   <div className="ml-auto flex gap-1">
                     {isOwner && !selected.verified && (

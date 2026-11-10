@@ -97,7 +97,7 @@ function ModuleFormModal({ open, onClose, module }: { open: boolean; onClose: ()
           {steps.map((s, i) => (
             <Card key={s.id ?? `new-${i}`} className="space-y-2 p-3">
               <div className="flex gap-2">
-                <span className="mt-2 text-sm font-semibold text-slate-400">{i + 1}.</span>
+                <span className="mt-2 text-sm font-semibold text-stone-400">{i + 1}.</span>
                 <Input placeholder={t().training.stepTitle} maxLength={150} value={s.title} onChange={(e) => setSteps(steps.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} />
                 <Button variant="ghost" icon={<Trash2 className="size-4" />} aria-label={t().common.delete} onClick={() => setSteps(steps.filter((_, j) => j !== i))} />
               </div>
@@ -160,7 +160,7 @@ export function TrainingPage() {
         actions={isManager && <Button icon={<Plus className="size-4" />} onClick={() => setEditing({ module: null })}>{t().training.newModule}</Button>}
       />
       {relevantSteps.length > 0 && (
-        <div className="mb-5 h-2 overflow-hidden rounded-full bg-slate-200">
+        <div className="mb-5 h-2 overflow-hidden rounded-full bg-stone-200">
           <div className="h-full bg-brand-600 transition-all" style={{ width: `${(myDone / relevantSteps.length) * 100}%` }} />
         </div>
       )}
@@ -175,28 +175,28 @@ export function TrainingPage() {
             return (
               <Card key={m.id}>
                 <button className="flex w-full items-center gap-3 px-4 py-3 text-left" onClick={() => setOpen(isOpen ? null : m.id)}>
-                  <div className={cx('flex size-9 items-center justify-center rounded-full text-sm font-semibold', d === total && total > 0 ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600')}>
+                  <div className={cx('flex size-9 items-center justify-center rounded-full text-sm font-semibold', d === total && total > 0 ? 'bg-emerald-500 text-white' : 'bg-stone-100 text-stone-600')}>
                     {d === total && total > 0 ? <Check className="size-5" /> : `${d}/${total}`}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold">{m.title}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-stone-500">
                       {m.position_id ? positions.find((p) => p.id === m.position_id)?.name : t().training.allPositions}
                     </div>
                   </div>
-                  <ChevronDown className={cx('size-5 text-slate-400 transition', isOpen && 'rotate-180')} />
+                  <ChevronDown className={cx('size-5 text-stone-400 transition', isOpen && 'rotate-180')} />
                 </button>
                 {isOpen && (
-                  <div className="space-y-3 border-t border-slate-100 px-4 py-3">
-                    {m.description && <p className="text-sm text-slate-600">{m.description}</p>}
+                  <div className="space-y-3 border-t border-stone-100 px-4 py-3">
+                    {m.description && <p className="text-sm text-stone-600">{m.description}</p>}
                     {m.training_steps.map((s, i) => {
                       const isDone = done.has(s.id);
                       return (
-                        <div key={s.id} className={cx('rounded-lg p-3 ring-1', isDone ? 'bg-emerald-50/50 ring-emerald-200' : 'ring-slate-200')}>
+                        <div key={s.id} className={cx('rounded-lg p-3 ring-1', isDone ? 'bg-emerald-50/50 ring-emerald-200' : 'ring-stone-200')}>
                           <div className="flex items-start gap-3">
                             <div className="flex-1">
                               <div className="font-medium">{i + 1}. {s.title}</div>
-                              {s.body && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{s.body}</p>}
+                              {s.body && <p className="mt-1 whitespace-pre-wrap text-sm text-stone-700">{s.body}</p>}
                               {s.image_path && <div className="mt-2"><StoredPhoto path={s.image_path} /></div>}
                             </div>
                             <Button

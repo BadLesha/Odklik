@@ -40,7 +40,7 @@ export function CreateLocationPage() {
       <Logo className="mb-4 size-12" />
       <Card className="w-full max-w-md p-6">
         <h1 className="text-lg font-semibold">{t().onboarding.title}</h1>
-        <p className="mb-5 mt-1 text-sm text-slate-500">{t().onboarding.subtitle}</p>
+        <p className="mb-5 mt-1 text-sm text-stone-500">{t().onboarding.subtitle}</p>
         {memberships.length === 0 && (
           <div className="mb-4">
             <Alert tone="blue">{t().onboarding.noLocations}</Alert>
@@ -71,7 +71,7 @@ export function CreateLocationPage() {
               <Input type="time" value={f.closing} onChange={(e) => setF({ ...f, closing: e.target.value })} />
             </Field>
           </div>
-          <p className="text-xs text-slate-500">{t().onboarding.timezone}: {tz}</p>
+          <p className="text-xs text-stone-500">{t().onboarding.timezone}: {tz}</p>
           {m.error && <Alert tone="red">{errorMessage(m.error)}</Alert>}
           <Button type="submit" size="lg" className="w-full" loading={m.isPending}>
             {t().common.create}
@@ -80,7 +80,7 @@ export function CreateLocationPage() {
       </Card>
       <div className="mt-4 flex gap-4 text-sm">
         {memberships.length > 0 && <Link to="/" className="text-brand-700">{t().common.back}</Link>}
-        <button className="text-slate-500" onClick={() => supabase.auth.signOut()}>{t().auth.logout}</button>
+        <button className="text-stone-500" onClick={() => supabase.auth.signOut()}>{t().auth.logout}</button>
       </div>
     </div>
   );

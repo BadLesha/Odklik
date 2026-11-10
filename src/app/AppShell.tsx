@@ -13,9 +13,10 @@ import {
   NotebookPen,
   Settings,
   Sparkles,
+  UserRound,
   Users,
 } from 'lucide-react';
-import { useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { Logo } from '@/components/Logo';
 import { Badge, Button, cx, EmptyState, ErrorState, Loading, Modal, Select } from '@/components/ui';
@@ -24,7 +25,7 @@ import { unwrap } from '@/lib/errors';
 import { fmtDateTime } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from './auth';
-import { useCurrentLocation, useRealtimeSync, type Role } from './location';
+import { useCurrentLocation, useMembers, useRealtimeSync, type Role } from './location';
 
 type NavItem = { to: string; label: string; icon: ComponentType<{ className?: string }>; roles?: Role[] };
 
@@ -86,7 +87,7 @@ function NotificationsButton() {
   return (
     <>
       <button
-        className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+        className="relative rounded-lg p-2 text-stone-600 hover:bg-stone-100"
         onClick={() => setOpen(true)}
         aria-label={t().notifications.title}
       >
@@ -114,11 +115,11 @@ function NotificationsButton() {
         ) : list.length === 0 ? (
           <EmptyState>{t().notifications.empty}</EmptyState>
         ) : (
-          <ul className="-mx-2 divide-y divide-slate-100">
+          <ul className="-mx-2 divide-y divide-stone-100">
             {list.map((n) => (
               <li key={n.id}>
                 <button
-                  className={cx('w-full rounded-lg px-2 py-3 text-left hover:bg-slate-50', !n.read_at && 'bg-brand-50/60')}
+                  className={cx('w-full rounded-lg px-2 py-3 text-left hover:bg-stone-50', !n.read_at && 'bg-brand-50/60')}
                   onClick={() => {
                     if (!n.read_at) markRead.mutate([n.id]);
                     setOpen(false);
@@ -127,10 +128,10 @@ function NotificationsButton() {
                   }}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-sm font-medium text-slate-900">{n.title}</span>
-                    <span className="shrink-0 text-xs text-slate-400">{fmtDateTime(n.created_at)}</span>
+                    <span className="text-sm font-medium text-stone-900">{n.title}</span>
+                    <span className="shrink-0 text-xs text-stone-400">{fmtDateTime(n.created_at)}</span>
                   </div>
-                  {n.body && <div className="mt-0.5 line-clamp-2 text-sm text-slate-600">{n.body}</div>}
+                  {n.body && <div className="mt-0.5 line-clamp-2 text-sm text-stone-600">{n.body}</div>}
                 </button>
               </li>
             ))}
@@ -145,12 +146,12 @@ function LocationSwitcher() {
   const { memberships, locationId, setLocationId } = useCurrentLocation();
   const nav = useNavigate();
   if (memberships.length <= 1) {
-    return <div className="truncate text-sm font-semibold text-slate-900">{memberships[0]?.locations.name}</div>;
+    return <div className="truncate text-[15px] font-bold leading-tight text-stone-900">{memberships[0]?.locations.name}</div>;
   }
   return (
     <Select
       aria-label={t().location.switch}
-      className="h-9 max-w-56 font-medium"
+      className="h-6 max-w-60 bg-transparent py-0 pl-0 text-[15px] font-bold ring-0 focus:ring-0"
       value={locationId}
       onChange={(e) => {
         setLocationId(e.target.value);
@@ -163,6 +164,53 @@ function LocationSwitcher() {
         </option>
       ))}
     </Select>
+  );
+}
+
+/** "OTVORENÉ" / "ZATVORENÉ" from the location's opening hours, in the location's time zone. */
+export function isOpenNow(loc: { opening_time: string | null; closing_time: string | null; timezone: string } | null, now = new Date()) {
+  if (!loc?.opening_time || !loc.closing_time) return null;
+  const hhmm = new Intl.DateTimeFormat('en-GB', { timeZone: loc.timezone, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+  const open = loc.opening_time.slice(0, 5);
+  const close = loc.closing_time.slice(0, 5);
+  return open <= close ? hhmm >= open && hhmm < close : hhmm >= open || hhmm < close; // supports overnight hours
+}
+
+function OpenStatus() {
+  const { location } = useCurrentLocation();
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => tick((x) => x + 1), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const open = isOpenNow(location);
+  if (open === null) return null;
+  return (
+    <div className={cx('flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide', open ? 'text-emerald-600' : 'text-stone-400')}>
+      <span className={cx('size-1.5 rounded-full', open ? 'bg-emerald-500' : 'bg-stone-400')} />
+      {open ? t().app.open : t().app.closed}
+    </div>
+  );
+}
+
+function UserAvatar() {
+  const { session } = useAuth();
+  const { nameOf } = useMembers();
+  const name = nameOf(session?.user.id);
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+  return (
+    <NavLink
+      to="/nastavenia"
+      aria-label={t().nav.settings}
+      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white shadow-sm"
+    >
+      {initials || <UserRound className="size-4" />}
+    </NavLink>
   );
 }
 
@@ -184,7 +232,7 @@ export function AppShell() {
   return (
     <div className="flex min-h-full">
       {/* desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-stone-200 bg-white lg:flex">
         <div className="flex items-center gap-2 px-5 py-4">
           <Logo className="size-8" />
           <span className="text-lg font-bold tracking-tight">{t().app.name}</span>
@@ -196,8 +244,8 @@ export function AppShell() {
               to={i.to}
               className={({ isActive }) =>
                 cx(
-                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium',
-                  isActive ? 'bg-brand-50 text-brand-800' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900',
+                  'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold',
+                  isActive ? 'bg-brand-700 text-white shadow-sm shadow-brand-700/20' : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900',
                 )
               }
             >
@@ -206,7 +254,7 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-slate-100 p-3">
+        <div className="border-t border-stone-100 p-3">
           <Button variant="ghost" className="w-full justify-start" icon={<LogOut className="size-4" />} onClick={() => supabase.auth.signOut()}>
             {t().auth.logout}
           </Button>
@@ -214,15 +262,19 @@ export function AppShell() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur">
-          <Logo className="size-7 lg:hidden" />
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-stone-200/70 bg-white/90 px-4 backdrop-blur lg:px-8">
+          <Logo className="size-9 shrink-0 lg:hidden" />
           <div className="min-w-0 flex-1">
             <LocationSwitcher />
+            <OpenStatus />
           </div>
-          <Badge tone="brand" className="hidden sm:inline-flex">
+          <span className="hidden sm:block">
+          <Badge tone="brand">
             {t().roles[role]}
           </Badge>
+          </span>
           <NotificationsButton />
+          <UserAvatar />
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 lg:px-8 lg:pb-10">
@@ -231,13 +283,13 @@ export function AppShell() {
       </div>
 
       {/* mobile bottom navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white pb-safe lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-stone-200 bg-white pb-safe lg:hidden">
         {primary.map((i) => (
           <NavLink
             key={i.to}
             to={i.to}
             className={({ isActive }) =>
-              cx('flex flex-col items-center gap-0.5 pt-2 text-[11px] font-medium', isActive ? 'text-brand-700' : 'text-slate-500')
+              cx('flex flex-col items-center gap-1 pt-2.5 text-[11px] font-semibold', isActive ? 'text-brand-700' : 'text-stone-400')
             }
           >
             <i.icon className="size-5" />
@@ -246,8 +298,8 @@ export function AppShell() {
         ))}
         <button
           className={cx(
-            'flex flex-col items-center gap-0.5 pt-2 text-[11px] font-medium',
-            !primary.some((p) => loc.pathname.startsWith(p.to)) ? 'text-brand-700' : 'text-slate-500',
+            'flex flex-col items-center gap-1 pt-2.5 text-[11px] font-semibold',
+            !primary.some((p) => loc.pathname.startsWith(p.to)) ? 'text-brand-700' : 'text-stone-400',
           )}
           onClick={() => setMoreOpen(true)}
         >
@@ -264,17 +316,17 @@ export function AppShell() {
                 key={i.to}
                 to={i.to}
                 onClick={() => setMoreOpen(false)}
-                className="flex items-center gap-2 rounded-lg p-3 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                className="flex items-center gap-2 rounded-lg p-3 text-sm font-medium text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
               >
                 <i.icon className="size-5 text-brand-700" />
                 {i.label}
               </NavLink>
             ))}
           <button
-            className="flex items-center gap-2 rounded-lg p-3 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+            className="flex items-center gap-2 rounded-lg p-3 text-sm font-medium text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
             onClick={() => supabase.auth.signOut()}
           >
-            <LogOut className="size-5 text-slate-500" />
+            <LogOut className="size-5 text-stone-500" />
             {t().auth.logout}
           </button>
         </div>

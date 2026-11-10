@@ -134,7 +134,7 @@ const REALTIME_TABLES: Record<string, string[]> = {
   shifts: ['shifts', 'dashboard'],
   shift_offers: ['shift-offers'],
   memberships: ['members', 'my-memberships'],
-  log_entries: ['log-entries'],
+  log_entries: ['log-entries', 'dashboard'],
 };
 
 export function useRealtimeSync() {

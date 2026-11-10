@@ -21,13 +21,13 @@ function AuthLayout({ title, children, footer }: { title: string; children: Reac
       <div className="mb-6 flex flex-col items-center gap-2 text-center">
         <Logo className="size-12" />
         <div className="text-2xl font-bold tracking-tight">{t().app.name}</div>
-        <div className="text-sm text-slate-500">{t().app.tagline}</div>
+        <div className="text-sm text-stone-500">{t().app.tagline}</div>
       </div>
       <Card className="w-full max-w-sm p-6">
         <h1 className="mb-4 text-lg font-semibold">{title}</h1>
         {children}
       </Card>
-      {footer && <div className="mt-4 text-sm text-slate-600">{footer}</div>}
+      {footer && <div className="mt-4 text-sm text-stone-600">{footer}</div>}
     </div>
   );
 }
@@ -73,7 +73,7 @@ export function LoginPage() {
           {t().auth.login}
         </Button>
         <div className="text-center">
-          <Link to="/zabudnute-heslo" className="text-sm text-slate-500 hover:text-slate-700">
+          <Link to="/zabudnute-heslo" className="text-sm text-stone-500 hover:text-stone-700">
             {t().auth.forgot}
           </Link>
         </div>
@@ -265,7 +265,7 @@ export function InvitePage() {
             </>
           ) : (
             <>
-              <p className="text-sm text-slate-600">{t().invite.loginFirst}</p>
+              <p className="text-sm text-stone-600">{t().invite.loginFirst}</p>
               <div className="grid gap-2">
                 <Link to={`/registracia?next=${next}`}>
                   <Button className="w-full" size="lg">{t().auth.signup}</Button>

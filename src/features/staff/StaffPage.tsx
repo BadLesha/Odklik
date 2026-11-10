@@ -232,7 +232,7 @@ export function StaffPage() {
     <div>
       <PageHeader title={t().staff.title} actions={<Button icon={<UserPlus className="size-4" />} onClick={() => setInviteOpen(true)}>{t().staff.invite}</Button>} />
       <Card>
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-stone-100">
           {membersQ.members.map((m) => {
             const pct = progressOf(m);
             return (
@@ -242,9 +242,9 @@ export function StaffPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-medium">
-                    {m.profiles?.full_name || '—'} {m.user_id === userId && <span className="text-xs text-slate-400">({t().staff.you})</span>}
+                    {m.profiles?.full_name || '—'} {m.user_id === userId && <span className="text-xs text-stone-400">({t().staff.you})</span>}
                   </div>
-                  <div className="flex flex-wrap gap-1.5 text-xs text-slate-500">
+                  <div className="flex flex-wrap gap-1.5 text-xs text-stone-500">
                     <Badge tone={m.role === 'employee' ? 'slate' : 'brand'}>{t().roles[m.role]}</Badge>
                     {m.positions?.name && <Badge>{m.positions.name}</Badge>}
                     {m.mentor_id && <span>{t().staff.mentor}: {membersQ.nameOf(m.mentor_id)}</span>}
@@ -280,11 +280,11 @@ export function StaffPage() {
         <EmptyState>{t().common.none}</EmptyState>
       ) : (
         <Card>
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-stone-100">
             {invitations.data!.map((i) => (
               <li key={i.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                 <span className="flex-1">
-                  {i.label || t().roles[i.role]} · <span className="text-slate-500">{t().staff.expires} {fmtDate(i.expires_at)}</span>
+                  {i.label || t().roles[i.role]} · <span className="text-stone-500">{t().staff.expires} {fmtDate(i.expires_at)}</span>
                 </span>
                 <Button size="sm" variant="ghost" className="text-red-600" onClick={() => revoke.mutate(i.id)}>{t().staff.revoke}</Button>
               </li>
@@ -299,10 +299,10 @@ export function StaffPage() {
           <Card className="p-4">
             <div className="mb-3 flex flex-wrap gap-2">
               {(positionsQ.data ?? []).map((p) => (
-                <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-slate-100 py-1 pl-3 pr-1 text-sm">
+                <span key={p.id} className="inline-flex items-center gap-1 rounded-full bg-stone-100 py-1 pl-3 pr-1 text-sm">
                   {p.name}
                   <button
-                    className="rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-red-600"
+                    className="rounded-full p-1 text-stone-400 hover:bg-stone-200 hover:text-red-600"
                     aria-label={t().common.delete}
                     onClick={async () => {
                       if (await confirm(p.name, true)) delPosition.mutate(p.id);

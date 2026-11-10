@@ -46,29 +46,29 @@ function HandoverDetails({ h }: { h: Handover }) {
   const closing = (h.closing_summary as unknown as ClosingSummary) ?? {};
   return (
     <div className="mt-2 space-y-2 text-sm">
-      {h.message && <p className="whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-slate-800">{h.message}</p>}
+      {h.message && <p className="whitespace-pre-wrap rounded-lg bg-stone-50 p-3 text-stone-800">{h.message}</p>}
       {!!closing.total && (
-        <div className="text-slate-600">
+        <div className="text-stone-600">
           {t().handover.closingChecklist}: <b>{closing.done}/{closing.total}</b>
-          {closing.open && closing.open.length > 0 && <span className="text-slate-500"> – {closing.open.join(', ')}</span>}
+          {closing.open && closing.open.length > 0 && <span className="text-stone-500"> – {closing.open.join(', ')}</span>}
         </div>
       )}
       <div>
-        <div className="font-medium text-slate-700">{t().handover.openTasks} ({open.length})</div>
+        <div className="font-medium text-stone-700">{t().handover.openTasks} ({open.length})</div>
         {open.length === 0 ? (
           <div className="text-emerald-600">{t().handover.allDone}</div>
         ) : (
-          <ul className="ml-4 list-disc text-slate-600">
+          <ul className="ml-4 list-disc text-stone-600">
             {open.slice(0, 15).map((x) => (
               <li key={x.id}>
-                {x.title} <span className="text-xs text-slate-400">({(t().status as Record<string, string>)[x.status] ?? x.status})</span>
+                {x.title} <span className="text-xs text-stone-400">({(t().status as Record<string, string>)[x.status] ?? x.status})</span>
               </li>
             ))}
             {open.length > 15 && <li>… +{open.length - 15}</li>}
           </ul>
         )}
       </div>
-      {h.accept_note && <div className="text-slate-600">💬 {h.accept_note}</div>}
+      {h.accept_note && <div className="text-stone-600">💬 {h.accept_note}</div>}
     </div>
   );
 }
@@ -156,7 +156,7 @@ export function HandoverPage() {
               <Card key={h.id} className="border-l-4 border-amber-400 p-4">
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <span className="font-semibold">{nameOf(h.from_user_id)}</span>
-                  <span className="text-slate-400">{fmtDateTime(h.created_at)}</span>
+                  <span className="text-stone-400">{fmtDateTime(h.created_at)}</span>
                   {h.important && <Badge tone="red">{t().handover.important}</Badge>}
                 </div>
                 <HandoverDetails h={h} />
@@ -188,11 +188,11 @@ export function HandoverPage() {
         )}
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg bg-slate-50 p-3 text-sm">
+          <div className="rounded-lg bg-stone-50 p-3 text-sm">
             <div className="font-medium">{t().handover.closingChecklist}</div>
-            <div className="text-slate-600">{closingTasks.length ? `${closingDone}/${closingTasks.length}` : t().common.none}</div>
+            <div className="text-stone-600">{closingTasks.length ? `${closingDone}/${closingTasks.length}` : t().common.none}</div>
           </div>
-          <div className="rounded-lg bg-slate-50 p-3 text-sm">
+          <div className="rounded-lg bg-stone-50 p-3 text-sm">
             <div className="font-medium">{t().handover.openTasks}</div>
             <div className={openTasks.length ? 'text-amber-700' : 'text-emerald-600'}>
               {openTasks.length ? openTasks.length : t().handover.allDone}
@@ -230,23 +230,23 @@ export function HandoverPage() {
         <EmptyState>{t().handover.empty}</EmptyState>
       ) : (
         <Card>
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-stone-100">
             {all.map((h) => (
               <li key={h.id} className="px-4 py-3">
                 <button className="flex w-full flex-wrap items-center gap-2 text-left text-sm" onClick={() => setExpanded(expanded === h.id ? null : h.id)}>
-                  <span className="text-xs text-slate-400">{fmtDateTime(h.created_at)}</span>
+                  <span className="text-xs text-stone-400">{fmtDateTime(h.created_at)}</span>
                   <span className="font-medium">{nameOf(h.from_user_id)}</span>
-                  <span className="text-slate-400">→</span>
+                  <span className="text-stone-400">→</span>
                   {h.accepted_at ? (
                     <span>
-                      {nameOf(h.accepted_by)} <span className="text-xs text-slate-400">({fmtDateTime(h.accepted_at)})</span>
+                      {nameOf(h.accepted_by)} <span className="text-xs text-stone-400">({fmtDateTime(h.accepted_at)})</span>
                     </span>
                   ) : (
                     <Badge tone="amber">{t().handover.notAccepted}</Badge>
                   )}
                   {h.important && <Badge tone="red">{t().handover.important}</Badge>}
                 </button>
-                {expanded === h.id ? <HandoverDetails h={h} /> : h.message && <p className="mt-1 line-clamp-1 text-sm text-slate-500">{h.message}</p>}
+                {expanded === h.id ? <HandoverDetails h={h} /> : h.message && <p className="mt-1 line-clamp-1 text-sm text-stone-500">{h.message}</p>}
               </li>
             ))}
           </ul>
