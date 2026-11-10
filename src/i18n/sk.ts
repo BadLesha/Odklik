@@ -418,6 +418,9 @@ export const sk = {
   },
   errors: {
     generic: 'Niečo sa pokazilo. Skúste to znova.',
+    pageTitle: 'Niečo sa pokazilo',
+    pageHint: 'Stránku sa nepodarilo zobraziť. Skúste ju načítať znova.',
+    home: 'Na úvod',
     network: 'Chyba pripojenia. Skontrolujte internet.',
     not_authenticated: 'Prihláste sa prosím znova.',
     forbidden: 'Na túto akciu nemáte oprávnenie.',

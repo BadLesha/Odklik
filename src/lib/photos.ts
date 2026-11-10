@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { uuid } from './uuid';
 
 const MAX_SIDE = 1600;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -29,7 +30,7 @@ export async function uploadPhoto(locationId: string, kind: PhotoKind, file: Fil
   const blob = await compress(file);
   if (blob.size > MAX_BYTES) throw new Error('file_too_large');
   const ext = blob.type === 'image/jpeg' ? 'jpg' : (file.name.split('.').pop() ?? 'jpg').toLowerCase();
-  const path = `${locationId}/${kind}/${crypto.randomUUID()}.${ext}`;
+  const path = `${locationId}/${kind}/${uuid()}.${ext}`;
   const { error } = await supabase.storage
     .from('photos')
     .upload(path, blob, { contentType: blob.type || file.type, upsert: false });

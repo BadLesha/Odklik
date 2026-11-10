@@ -75,3 +75,18 @@ describe('utilities', () => {
     expect(todayIn('UTC', d)).toBe('2026-11-08');
   });
 });
+
+describe('uuid fallback (plain http, no crypto.randomUUID)', () => {
+  it('produces RFC 4122 v4 ids', async () => {
+    const { uuid } = await import('@/lib/uuid');
+    const original = crypto.randomUUID;
+    Object.defineProperty(crypto, 'randomUUID', { value: undefined, configurable: true });
+    try {
+      const ids = new Set(Array.from({ length: 200 }, () => uuid()));
+      expect(ids.size).toBe(200);
+      for (const id of ids) expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    } finally {
+      Object.defineProperty(crypto, 'randomUUID', { value: original, configurable: true });
+    }
+  });
+});

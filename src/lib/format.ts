@@ -1,3 +1,4 @@
+import { uuid } from './uuid';
 import { dateLocale } from '@/i18n';
 
 export const fmtTime = (iso: string | null | undefined) =>
@@ -26,4 +27,4 @@ export function isoToLocalInput(iso: string | null | undefined): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-export const newRequestId = () => crypto.randomUUID();
+export const newRequestId = () => uuid();

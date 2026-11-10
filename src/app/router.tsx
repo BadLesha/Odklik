@@ -6,6 +6,7 @@ import { CreateLocationPage } from '@/features/onboarding/CreateLocationPage';
 import { MyTasksPage } from '@/features/tasks/MyTasksPage';
 import { AppShell, HomeRedirect, RequireRole } from './AppShell';
 import { useAuth } from './auth';
+import { RouteError } from './RouteError';
 
 const ChecklistsPage = lazy(() => import('@/features/checklists/ChecklistsPage').then((m) => ({ default: m.ChecklistsPage })));
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
@@ -31,6 +32,9 @@ function RequireAuth() {
 const managers = ['owner', 'manager'] as const;
 
 export const router = createBrowserRouter([
+  {
+  errorElement: <RouteError />,
+  children: [
   { path: '/login', element: <LoginPage /> },
   { path: '/registracia', element: <SignupPage /> },
   { path: '/zabudnute-heslo', element: <ForgotPasswordPage /> },
@@ -60,4 +64,6 @@ export const router = createBrowserRouter([
     ],
   },
   { path: '*', element: <Navigate to="/" replace /> },
+  ],
+  },
 ]);
