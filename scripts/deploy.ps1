@@ -62,8 +62,17 @@ if (-not $anon) { Fail 'Anon kluc sa nenasiel.' }
 $url = "https://$ProjectRef.supabase.co"
 
 Say 'Nasadzujem frontend na Vercel (produkcia)...'
-$cmd = "$Vercel deploy --prod --yes -b VITE_SUPABASE_URL=$url -b VITE_SUPABASE_ANON_KEY=$anon"
-if ((RunTty $cmd) -ne 0) { Fail 'Vercel deploy zlyhal (ste prihlaseny? npx vercel login).' }
+# public values (URL + anon key are visible in every browser anyway); stored on the Vercel project
+# so every later deployment, also from Git, is built with them
+if (-not (Test-Path (Join-Path $Root '.vercel\project.json'))) {
+  if ((RunTty "$Vercel link --yes") -ne 0) { Fail 'Prepojenie s Vercel projektom zlyhalo (ste prihlaseny? npx vercel login).' }
+}
+foreach ($envName in 'production', 'preview') {
+  foreach ($pair in @(@('VITE_SUPABASE_URL', $url), @('VITE_SUPABASE_ANON_KEY', $anon))) {
+    if ((Run "$Vercel env add $($pair[0]) $envName --value $($pair[1]) --no-sensitive --force --yes") -ne 0) { Fail "Nastavenie premennej $($pair[0]) zlyhalo." }
+  }
+}
+if ((RunTty "$Vercel deploy --prod --yes") -ne 0) { Fail 'Vercel deploy zlyhal (ste prihlaseny? npx vercel login).' }
 
 Write-Host ''
 Write-Host '  Hotovo. Este jednorazovo v Supabase Dashboard:' -ForegroundColor Green
