@@ -1,0 +1,9 @@
+# never upload local secrets or tooling to Vercel
+.env*
+!.env.example
+supabase/functions/.env*
+tests/*.local.json
+.odklik
+.claude
+node_modules
+dist
